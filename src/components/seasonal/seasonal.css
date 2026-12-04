@@ -1,0 +1,592 @@
+/* ==========================================================================
+   Seasonal experiences — Natal & Ano Novo 2027
+   All looping animations use only transform / opacity (GPU-composited).
+   The global prefers-reduced-motion rule in index.css stops them; every
+   keyframe's 0%/100% state is the "visible" state, so stopped = still pretty.
+   ========================================================================== */
+
+/* ---------- shared ---------- */
+@keyframes seasonal-spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+@keyframes seasonal-float {
+  0%, 100% { transform: translate3d(-50%, -50%, 0); }
+  50% { transform: translate3d(-50%, calc(-50% - 22px), 0); }
+}
+
+/* ==========================================================================
+   NATAL
+   ========================================================================== */
+.xmas-backdrop {
+  background:
+    radial-gradient(ellipse 60% 50% at 72% 46%, rgba(190, 18, 60, 0.22), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 18% 30%, rgba(34, 197, 94, 0.12), transparent 70%),
+    radial-gradient(ellipse 70% 30% at 50% 100%, rgba(250, 204, 21, 0.10), transparent 70%),
+    linear-gradient(180deg, #08070a 0%, #13080c 38%, #0d0a08 70%, #08070a 100%);
+}
+
+.xmas-bokeh {
+  position: absolute;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  animation: seasonal-float 11s ease-in-out var(--d, 0s) infinite;
+  will-change: transform;
+}
+
+.xmas-bg-star {
+  position: absolute;
+  border-radius: 9999px;
+  background: #fff;
+  box-shadow: 0 0 6px 1px rgba(255, 255, 255, 0.6);
+  animation: xmas-star-twinkle var(--dur, 3s) ease-in-out var(--d, 0s) infinite;
+}
+@keyframes xmas-star-twinkle {
+  0%, 100% { opacity: 0.9; transform: scale(1); }
+  50% { opacity: 0.15; transform: scale(0.5); }
+}
+
+.xmas-script {
+  font-family: "Great Vibes", "Brush Script MT", cursive;
+  font-size: clamp(3.4rem, 11vw, 6.5rem);
+  line-height: 1;
+  padding: 0.1em 0.15em 0.15em;
+  background: linear-gradient(180deg, #fffbe6 0%, #fde68a 35%, #f5b942 65%, #c9861a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 18px rgba(250, 204, 21, 0.35)) drop-shadow(0 2px 0 rgba(120, 53, 15, 0.6));
+}
+
+.xmas-signature {
+  background: linear-gradient(135deg, rgba(250, 204, 21, 0.08), rgba(220, 38, 38, 0.06) 60%, rgba(34, 197, 94, 0.06));
+  border: 1px solid rgba(250, 204, 21, 0.22);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.xmas-signature::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 18%;
+  bottom: 18%;
+  width: 3px;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #22c55e, #facc15, #dc2626);
+}
+
+/* ---------- garland bulbs ---------- */
+.xmas-bulb {
+  position: absolute;
+  left: 50%;
+  top: 15px;
+  width: 9px;
+  height: 14px;
+  margin-left: -4.5px;
+  border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+  background: radial-gradient(circle at 40% 35%, #fff 0 12%, var(--c) 45%);
+  box-shadow: 0 0 10px 2px var(--c), 0 0 24px 6px color-mix(in srgb, var(--c) 35%, transparent);
+  animation: xmas-twinkle 2.8s ease-in-out var(--d, 0s) infinite;
+}
+.xmas-bulb::before {
+  content: "";
+  position: absolute;
+  left: 1.5px;
+  top: -4px;
+  width: 6px;
+  height: 5px;
+  border-radius: 1px;
+  background: #3f3f46;
+}
+
+/* ---------- hanging ornaments ---------- */
+.xmas-hanging {
+  transform-origin: 50% 0;
+  animation: xmas-swing-big 5s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes xmas-swing-big {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(4deg); }
+  75% { transform: rotate(-4deg); }
+}
+
+/* ---------- tree ---------- */
+.xmas-tree-halo {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 120%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.16) 0%, rgba(220, 38, 38, 0.10) 35%, transparent 65%);
+  pointer-events: none;
+}
+
+.xmas-light {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 38% 35%, #fff 0 20%, var(--c) 52%);
+  box-shadow: 0 0 6px 2px var(--c), 0 0 16px 5px color-mix(in srgb, var(--c) 40%, transparent);
+  will-change: opacity, transform;
+  animation: xmas-twinkle var(--dur, 2.6s) ease-in-out var(--d, 0s) infinite;
+}
+@media (max-width: 639px) {
+  .xmas-light { width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; }
+}
+@keyframes xmas-twinkle {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.78); }
+}
+.lights-chase .xmas-light {
+  animation: xmas-chase 1.8s linear calc(var(--i) * -0.07s) infinite;
+}
+@keyframes xmas-chase {
+  0%, 100% { opacity: 1; transform: scale(1.15); }
+  35% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.12; transform: scale(0.7); }
+  85% { opacity: 0.12; transform: scale(0.7); }
+}
+.lights-party .xmas-light {
+  animation: xmas-party 0.7s ease-in-out calc(var(--i) * -0.23s) infinite;
+}
+@keyframes xmas-party {
+  0%, 100% { opacity: 1; transform: scale(1.3); }
+  50% { opacity: 0.2; transform: scale(0.6); }
+}
+
+.xmas-star-glow,
+.xmas-star-rays {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.xmas-star-glow {
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 244, 200, 0.75) 0%, rgba(250, 204, 21, 0.35) 25%, transparent 65%);
+  animation: xmas-glow-pulse 3.2s ease-in-out infinite;
+}
+@keyframes xmas-glow-pulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.6; transform: translate(-50%, -50%) scale(0.85); }
+}
+.xmas-star-rays {
+  border-radius: 9999px;
+  background: repeating-conic-gradient(from 0deg, rgba(253, 230, 138, 0.22) 0deg 4deg, transparent 4deg 30deg);
+  -webkit-mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  mask-image: radial-gradient(circle, #000 0%, transparent 68%);
+  animation: seasonal-spin 28s linear infinite;
+}
+.xmas-star-button {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 9999px;
+  cursor: pointer;
+  background: transparent;
+  z-index: 6;
+}
+.xmas-star-button:focus-visible {
+  outline: 2px solid #facc15;
+  outline-offset: 4px;
+}
+
+.xmas-sparkle {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: #fffbea;
+  clip-path: polygon(50% 0, 61% 39%, 100% 50%, 61% 61%, 50% 100%, 39% 61%, 0 50%, 39% 39%);
+  filter: drop-shadow(0 0 4px #fde68a);
+  animation: xmas-sparkle 3.6s ease-in-out var(--d, 0s) infinite;
+}
+@keyframes xmas-sparkle {
+  0%, 100% { opacity: 0.95; transform: translate(-50%, -50%) scale(1) rotate(0deg); }
+  50% { opacity: 0; transform: translate(-50%, -50%) scale(0.2) rotate(90deg); }
+}
+
+.xmas-ornament-wrap {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+.xmas-ornament-hit {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% -30%;
+  cursor: pointer;
+  pointer-events: auto;
+  /* invisible padding for easier tapping */
+  padding: 0;
+  position: relative;
+}
+.xmas-ornament-hit::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+}
+.xmas-ornament-wrap .xmas-ornament {
+  animation: xmas-swing 4s ease-in-out var(--d, 0s) infinite;
+  transform-origin: 50% -30%;
+}
+@keyframes xmas-swing {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(6deg); }
+  75% { transform: rotate(-6deg); }
+}
+
+.xmas-ornament {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 32% 28%, #fff 0 7%, var(--o-light) 20%, var(--o-base) 55%, var(--o-dark) 100%);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 0 10px color-mix(in srgb, var(--o-base) 45%, transparent);
+}
+.xmas-ornament::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -18%;
+  width: 34%;
+  height: 22%;
+  transform: translateX(-50%);
+  border-radius: 2px 2px 1px 1px;
+  background: linear-gradient(90deg, #a16207, #fde68a, #a16207);
+}
+.xmas-ornament--red { --o-light: #ff8a8a; --o-base: #dc2626; --o-dark: #6b0f14; }
+.xmas-ornament--gold { --o-light: #fff1b8; --o-base: #eab308; --o-dark: #7c4a03; }
+.xmas-ornament--green { --o-light: #9df5bd; --o-base: #16a34a; --o-dark: #053d1f; }
+.xmas-ornament--white { --o-light: #ffffff; --o-base: #dfe3ea; --o-dark: #7b8494; }
+.xmas-ornament--big::after {
+  content: "";
+  position: absolute;
+  inset: 38% 0 auto;
+  height: 16%;
+  background: repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.55) 0 3px, transparent 3px 7px);
+  opacity: 0.5;
+}
+
+.xmas-burst-dot {
+  position: absolute;
+  left: -3px;
+  top: -3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  box-shadow: 0 0 8px 2px currentColor;
+}
+
+/* ==========================================================================
+   ANO NOVO 2027
+   ========================================================================== */
+.ny-stage {
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 32%, rgba(34, 197, 94, 0.16), transparent 70%),
+    radial-gradient(ellipse 40% 30% at 50% 78%, rgba(250, 204, 21, 0.08), transparent 70%),
+    #030304;
+  transition: opacity 0.8s ease;
+}
+.ny-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 36%, rgba(250, 204, 21, 0.22), transparent 70%),
+    radial-gradient(ellipse 70% 50% at 50% 40%, rgba(34, 197, 94, 0.22), transparent 75%);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+.ny-stage--intense::after,
+.ny-stage--celebration::after {
+  opacity: 1;
+}
+.ny-stage--celebration::after {
+  animation: ny-breathe 6s ease-in-out infinite;
+}
+@keyframes ny-breathe {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+.ny-floor {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: 42%;
+  perspective: 520px;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 95%);
+  mask-image: linear-gradient(to top, #000 10%, transparent 95%);
+}
+.ny-floor-grid {
+  position: absolute;
+  inset: -60px 0 0 0;
+  transform-origin: 50% 100%;
+  transform: rotateX(62deg);
+  background-image:
+    linear-gradient(rgba(34, 197, 94, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 197, 94, 0.16) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: ny-floor-move 3.5s linear infinite;
+}
+@keyframes ny-floor-move {
+  from { transform: rotateX(62deg) translateY(0); }
+  to { transform: rotateX(62deg) translateY(60px); }
+}
+
+.ny-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 140px;
+  background: linear-gradient(180deg, transparent, rgba(34, 197, 94, 0.07) 50%, transparent);
+  animation: ny-scan 7s linear infinite;
+}
+@keyframes ny-scan {
+  0% { transform: translateY(-140px); }
+  100% { transform: translateY(1400px); }
+}
+
+.ny-hud-corner {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-left: 1px solid rgba(34, 197, 94, 0.45);
+  border-top: 1px solid rgba(34, 197, 94, 0.45);
+}
+
+.ny-beam {
+  position: absolute;
+  bottom: -10%;
+  width: 120px;
+  height: 130%;
+  margin-left: -60px;
+  transform-origin: 50% 100%;
+  background: linear-gradient(to top, rgba(34, 197, 94, 0.22), rgba(34, 197, 94, 0.05) 55%, transparent 85%);
+  clip-path: polygon(44% 100%, 56% 100%, 100% 0, 0 0);
+  animation: ny-beam-sweep 9s ease-in-out var(--d, 0s) infinite;
+  mix-blend-mode: screen;
+}
+.ny-beam--gold {
+  background: linear-gradient(to top, rgba(250, 204, 21, 0.2), rgba(250, 204, 21, 0.04) 55%, transparent 85%);
+}
+@keyframes ny-beam-sweep {
+  0%, 100% { transform: rotate(var(--a, 0deg)); }
+  50% { transform: rotate(calc(var(--a, 0deg) * -1)); }
+}
+
+/* ---------- glass ---------- */
+.ny-glass {
+  background: linear-gradient(180deg, rgba(16, 24, 19, 0.62), rgba(6, 10, 8, 0.55));
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(34, 197, 94, 0.24);
+  box-shadow: 0 0 30px rgba(34, 197, 94, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.ny-unlock-label {
+  background: rgba(250, 204, 21, 0.06);
+  border: 1px solid rgba(250, 204, 21, 0.25);
+}
+
+/* ---------- silhouette ---------- */
+.ny-silhouette-stage {
+  --mx: -999px;
+  --my: -999px;
+  min-height: clamp(8.5rem, 27vw, 15rem);
+}
+.ny-silhouette {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.ny-silhouette > span {
+  grid-area: 1 / 1;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(7rem, 30vw, 17rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  user-select: none;
+}
+.ny-silhouette-outline {
+  color: rgba(255, 255, 255, 0.025);
+  -webkit-text-stroke: 1.5px rgba(34, 197, 94, 0.3);
+  -webkit-mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+  mask-image: linear-gradient(180deg, #000 15%, rgba(0, 0, 0, 0.35) 55%, transparent 85%);
+}
+.ny-silhouette-shimmer {
+  color: transparent;
+  background: linear-gradient(100deg, transparent 42%, rgba(250, 204, 21, 0.55) 50%, transparent 58%);
+  background-size: 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-mask-image: linear-gradient(180deg, #000 20%, transparent 80%);
+  mask-image: linear-gradient(180deg, #000 20%, transparent 80%);
+  animation: ny-shimmer 5.5s ease-in-out infinite;
+}
+@keyframes ny-shimmer {
+  0% { background-position: 100% 0; }
+  60%, 100% { background-position: 0% 0; }
+}
+.ny-silhouette-spot {
+  color: transparent;
+  background: linear-gradient(180deg, #fde68a, #22c55e);
+  -webkit-background-clip: text;
+  background-clip: text;
+  opacity: 0.55;
+  -webkit-mask-image: radial-gradient(circle 110px at var(--mx) var(--my), #000 0%, transparent 70%);
+  mask-image: radial-gradient(circle 110px at var(--mx) var(--my), #000 0%, transparent 70%);
+}
+
+/* ---------- lock ---------- */
+.ny-lock {
+  width: 100%;
+  height: 100%;
+}
+.ny-lock-glow {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 9999px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(34, 197, 94, 0.45), transparent 65%);
+  animation: ny-pulse 2.6s ease-in-out infinite;
+}
+.ny-lock--imminent .ny-lock-glow {
+  animation-duration: 0.9s;
+  background: radial-gradient(circle, rgba(250, 204, 21, 0.5), rgba(34, 197, 94, 0.3) 40%, transparent 65%);
+}
+@keyframes ny-pulse {
+  0%, 100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.55; transform: translate(-50%, -50%) scale(0.85); }
+}
+.ny-orbit {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ny-rotate 24s linear infinite;
+}
+.ny-orbit--reverse {
+  animation-duration: 36s;
+  animation-direction: reverse;
+}
+@keyframes ny-rotate {
+  to { transform: rotate(360deg); }
+}
+.ny-trace {
+  stroke-dasharray: 10 90;
+  stroke-dashoffset: 100;
+  animation: ny-trace 2.4s linear infinite;
+  filter: drop-shadow(0 0 3px currentColor);
+}
+@keyframes ny-trace {
+  to { stroke-dashoffset: 0; }
+}
+.ny-keyhole {
+  filter: drop-shadow(0 0 6px rgba(34, 197, 94, 0.9));
+  animation: ny-key 2.6s ease-in-out infinite;
+}
+.ny-lock--imminent .ny-keyhole {
+  animation-duration: 0.6s;
+}
+@keyframes ny-key {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+/* ---------- countdown ---------- */
+.ny-count-value {
+  display: inline-flex;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.9rem, 8.5vw, 4.25rem);
+  line-height: 1.1;
+  color: #22c55e;
+  text-shadow: 0 0 18px rgba(34, 197, 94, 0.55), 0 0 42px rgba(34, 197, 94, 0.2);
+}
+.ny-digit-slot {
+  /* no overflow clipping: it would cut the glow into visible rectangles */
+  position: relative;
+  display: inline-block;
+  width: 0.62em;
+  height: 1.12em;
+}
+.ny-digit-char {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.ny-countdown--imminent .ny-glass {
+  border-color: rgba(250, 204, 21, 0.45);
+  box-shadow: 0 0 36px rgba(250, 204, 21, 0.2), 0 0 60px rgba(34, 197, 94, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.ny-flash {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 251, 230, 0.9), rgba(250, 204, 21, 0.35) 25%, rgba(34, 197, 94, 0.25) 45%, transparent 75%);
+}
+
+/* ---------- 3D year ---------- */
+.ny-year-wrap {
+  padding: 0.2em 0;
+}
+.ny-year-digit {
+  position: relative;
+  display: inline-block;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: clamp(5.5rem, 24vw, 15rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  padding: 0 0.02em;
+}
+.ny-year-back {
+  display: block;
+  color: #0c3d20;
+  text-shadow:
+    0 1px 0 #0f4a27, 0 2px 0 #0e4524, 0 3px 0 #0d4022, 0 4px 0 #0c3b1f, 0 5px 0 #0b361d,
+    0 6px 0 #0a311a, 0 7px 0 #092c18, 0 8px 0 #082715, 0 9px 0 #072213, 0 10px 0 #061d10,
+    0 14px 24px rgba(0, 0, 0, 0.85), 0 0 60px rgba(34, 197, 94, 0.35);
+}
+.ny-year-face {
+  position: absolute;
+  inset: 0 0.02em;
+  color: transparent;
+  background: linear-gradient(115deg, #fffbe6 0%, #fde68a 22%, #facc15 38%, #ffffff 46%, #4ade80 56%, #22c55e 72%, #15803d 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: ny-face-shine 7s ease-in-out infinite;
+}
+@keyframes ny-face-shine {
+  0%, 100% { background-position: 0% 0; }
+  50% { background-position: 100% 0; }
+}
+.ny-year-flare {
+  position: absolute;
+  left: 50%;
+  top: 52%;
+  width: min(110%, 900px);
+  height: 3px;
+  background: linear-gradient(90deg, transparent, rgba(250, 204, 21, 0.9), #fff, rgba(34, 197, 94, 0.9), transparent);
+  filter: blur(1px);
+  box-shadow: 0 0 40px 10px rgba(250, 204, 21, 0.25);
+}
+.ny-title {
+  background: linear-gradient(180deg, #ffffff 0%, #fde68a 60%, #facc15 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 22px rgba(250, 204, 21, 0.35));
+}
