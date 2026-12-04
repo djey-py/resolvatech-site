@@ -11,6 +11,8 @@ import { FinalCTA } from "./components/FinalCTA";
 import { Footer } from "./components/Footer";
 import { WhatsAppButton } from "./components/WhatsAppButton";
 import { useSplash } from "./components/Splash";
+import { ChristmasSection } from "./components/seasonal/christmas/ChristmasSection";
+import { NewYearSection } from "./components/seasonal/newyear/NewYearSection";
 
 export default function App() {
   const splash = useSplash();
@@ -25,6 +27,8 @@ export default function App() {
 
       <main>
         <Hero />
+        <ChristmasSection />
+        <NewYearSection />
         <Manifesto />
         <Services />
         <Process />
